@@ -1,0 +1,5 @@
+Sample,$x_{\min}$,$q_{0.05}$,$p_{\mathrm{piv}}$,$p_{\mathrm{edge}}$
+All positive links,93.5,74.6,78.9,15.2
+Excluding 2024,92.5,76.4,76.2,15.4
+"USD 100,000 cutoff",88.3,51.6,64.2,14.8
+USD 1 million cutoff,83.5,39.7,56.0,13.5

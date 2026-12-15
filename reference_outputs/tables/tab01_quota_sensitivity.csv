@@ -1,0 +1,6 @@
+Indicator,$\theta=0.5$,$\theta=0.7$,$\theta=0.9$
+Dominance threshold (\%),50,30,10
+Networks with $x_{\min}<1$,8,40,48
+Networks with $q_{0.05}<1$,0,0,24
+Mean $100p_{\mathrm{piv}}$ (\%),0.10,0.83,8.72
+Maximum $100p_{\mathrm{piv}}$ (\%),0.88,2.65,21.24

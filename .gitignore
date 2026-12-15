@@ -1,0 +1,19 @@
+# Downloaded data and generated files
+/data/*
+!/data/README.md
+/outputs/
+/cache/
+BACI_HS*_Y*_V*.csv
+BACI_HS*_V*.zip
+country_codes_V*.csv
+edges_*.csv.gz
+
+# Local environments and machine-specific files
+.venv/
+venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store

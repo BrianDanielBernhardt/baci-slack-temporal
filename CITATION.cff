@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying research manuscript and the CEPII BACI data when using this replication code."
+title: "Replication code for Temporal Dynamics of Slack-Based Fragility in International Trade Networks: Link Turnover versus Weight Reallocation"
+type: software
+authors:
+  - family-names: Bernhardt
+    given-names: Brian Daniel
+  - family-names: Guarracino
+    given-names: Mario Rosario
+keywords:
+  - international trade
+  - bipartite networks
+  - Slack
+  - Shapley decomposition
+  - reproducibility

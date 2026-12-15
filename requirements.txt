@@ -1,0 +1,11 @@
+# Validation environment: Python 3.13.5
+numpy==2.3.5
+pandas==2.2.3
+matplotlib==3.10.8
+scipy==1.17.0
+ipython==9.14.0
+Jinja2==3.1.6
+nbformat==5.10.4
+nbconvert==7.17.1
+ipykernel==7.2.0
+jupyterlab==4.5.3
