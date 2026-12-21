@@ -1,0 +1,5 @@
+metric,paper_pct,computed_pct,matches_paper_rounding
+min_slack,93.5,93.4758151472,True
+q05_slack,74.6,74.5919742121,True
+p_piv,78.9,78.8863721108,True
+p_edge,15.2,15.2042735515,True

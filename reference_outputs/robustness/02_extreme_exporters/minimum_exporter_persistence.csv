@@ -1,0 +1,7 @@
+sector,n_transitions,n_representative_changes,n_disjoint_minima
+Agri-food,7,5,5
+Chemicals,7,2,2
+Energy,7,1,1
+Machinery/electronics,7,0,0
+Metals/minerals,7,0,0
+Transport,7,5,5

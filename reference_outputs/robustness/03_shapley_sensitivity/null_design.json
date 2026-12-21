@@ -1,0 +1,9 @@
+{
+  "reps": 499,
+  "seed": 20261221,
+  "null": "shuffle persistent growth factors within HS6, rescale product persistent total to observed; unchanged exits/entries and topology",
+  "primary_metric": "min_slack",
+  "primary_p_value": "p_upper",
+  "other_metrics": "exploratory; no multiplicity correction",
+  "p_value": "(1 + count as or more extreme)/(B + 1)"
+}
