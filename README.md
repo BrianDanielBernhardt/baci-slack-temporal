@@ -4,7 +4,7 @@
 
 Replication code accompanying the research manuscript by Brian Daniel Bernhardt and Mario Rosario Guarracino.
 
-This repository constructs annual weighted exporter–product networks from CEPII BACI HS17 (2017–2024, release V202601). It studies quota-based Slack and pivotality, separates the intensive and extensive margins using a Shapley decomposition, and compares Slack with conventional concentration measures. It also examines sensitivity to quotas, minimum trade values, the last observation year, and the use of physical quantities.
+This repository constructs annual weighted exporter–product networks from CEPII BACI HS17 (2017–2024, release V202601). It studies quota-based Slack and pivotality, separates the intensive and extensive margins using a Shapley decomposition, and compares Slack with conventional concentration measures. It also examines sensitivity to quotas, minimum trade values, the last observation year, the use of physical quantities and fixed reference unit values, extreme exporters, and conditional weight randomization.
 
 ## Repository contents
 
@@ -16,7 +16,9 @@ This repository constructs annual weighted exporter–product networks from CEPI
 | `reference_outputs/figures/` | Five empirical figures, in PDF and PNG |
 | `reference_outputs/tables/` | Five empirical tables in CSV and LaTeX tabular format |
 | `reference_outputs/results/` | Reference numerical results, including the 504 Shapley contributions and 144 baseline/cutoff observations |
-| `verify_results.py` | Compares newly generated result CSVs and tables against the reference outputs |
+| `verify_results.py` | Compares newly generated baseline result CSVs and tables against the reference outputs |
+| `slack_robustness/` | Three additional robustness scripts, shared implementation, tests, and an optional Jupyter runner |
+| `reference_outputs/robustness/` | Numerical results and supplementary PDF/PNG figures for the additional analyses |
 | `CITATION.cff` | Citation metadata for the replication code |
 
 The original data, annual caches and generated working files are intentionally excluded. The illustrative TikZ network and toy-example table in the manuscript are typeset in LaTeX and are not among the five empirical figures and tables generated here. The optional geographic map is not part of this replication package.
@@ -79,7 +81,7 @@ outputs/
 
 The five empirical figures cover temporal trends, the pivotality heatmap, Shapley contributions, matched value-versus-quantity paths, and Slack versus HHI. File identifiers are independent of manuscript numbering (which includes a toy illustration).
 
-The five empirical table files cover quota sensitivity, concentration correlations, exporter cases, sector-level decomposition, and sensitivity to trade-value cutoffs and exclusion of 2024. The LaTeX files contain `tabular` fragments for use with `booktabs`; add the manuscript captions and labels around them.
+The five original empirical table files cover quota sensitivity, concentration correlations, exporter cases, sector-level decomposition, and sensitivity to trade-value cutoffs and exclusion of 2024. The LaTeX files contain `tabular` fragments for use with `booktabs`; add the manuscript captions and labels around them. The revised manuscript supplements the original sensitivity table with matched-sample and fixed-unit-value results from `reference_outputs/robustness/01_constant_unit_values/contribution_shares.csv`, and includes a randomized benchmark table derived from `reference_outputs/robustness/03_shapley_sensitivity/null_summary.csv`.
 
 ## 5. Reproducibility checks
 
@@ -90,6 +92,34 @@ The reference outputs were regenerated from the eight existing BACI HS17 V202601
 The expected reference-quota reweighting shares are 93.5% for minimum Slack, 74.6% for fifth-percentile Slack, 78.9% for the pivotal-source fraction and 15.2% for the pivotal-edge fraction. These are shares of summed absolute Shapley contributions, not causal effects or shares of the net change. The exporter case table reports Slack to three decimal places to avoid double rounding.
 
 Run `python verify_results.py` after completing the notebook to compare all 12 reference numerical CSVs and the five table CSVs. The script also checks that the expected figure files exist; it does not compare PDF bytes or rendered image pixels.
+
+## 6. Additional robustness analyses
+
+The extension uses the same HS17 V202601 annual data, six sector definitions, reference quota (0.7), and exporter–product aggregation as the baseline notebook.
+
+After installing the requirements, run the three analyses locally from the repository root:
+
+```bash
+python -m pip install -r slack_robustness/requirements.txt
+python slack_robustness/test_engine.py
+python slack_robustness/run_all.py --reps 499
+```
+
+By default, the extension reuses `outputs/cache/HS17_V202601/edges_2017.csv.gz` through `edges_2024.csv.gz`, or rebuilds missing annual caches from the raw CSVs in `data/`. Non-default locations can be supplied with `--cache-dir` and `--data-dir`. For a pilot, use `--reps 19 --out outputs/robustness_pilot`; do not use the pilot as a publication-level randomization run. See [the robustness README](slack_robustness/README.md) for all options and the exact definitions. The same scripts can also be run through `slack_robustness/Run_Robustness.ipynb`.
+
+Results are generated under `outputs/robustness/` and archived as `outputs/slack_robustness_results.zip`. The deposited reference outputs are organized as follows:
+
+| Directory | Analysis |
+|---|---|
+| `reference_outputs/robustness/01_constant_unit_values/` | Quantity-matched nominal weights and fixed product reference unit values (2017–2019); contribution shares and coverage |
+| `reference_outputs/robustness/02_extreme_exporters/` | Minimum-exporter identity and persistence, bottom-3/bottom-5 Slack, exclusions from rankings, and common-link 2023–2024 comparison |
+| `reference_outputs/robustness/03_shapley_sensitivity/` | Leave-one-sector/year-out sensitivity; 499 conditional within-product weight-growth permutations (seed 20261221) |
+
+The extension reproduces the four baseline reweighting shares. Under quantity matching, the minimum-Slack reweighting share is 76.7%; using fixed reference unit values on the same matched support gives 74.0%. The corresponding share after excluding Guinea and Chile from their respective candidate rankings is 92.5%. Across the leave-one-sector-out and leave-one-transition-out checks it remains above 91%.
+
+The conditional randomization benchmark preserves observed endpoint topologies, initial and entry weights, exiting links, and persistent product trade totals. It yields higher reweighting shares than the observed decomposition; for minimum Slack the randomized mean is 98.99%, versus 93.48% observed. The reference distribution is not a sampling confidence interval and does not establish predictive validity or causality. Unit values are proxies rather than exact prices.
+
+Each robustness directory contains a `baseline_validation.csv` file. Check that the four original manuscript shares match before interpreting the new outputs. The original `verify_results.py` validates the baseline notebook only; it is not an all-files validator for these additional analyses. Full signed contributions and supplementary figures are provided for transparency.
 
 ## Citation
 
