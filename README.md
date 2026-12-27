@@ -6,6 +6,14 @@ Replication code accompanying the research manuscript by Brian Daniel Bernhardt 
 
 This repository constructs annual weighted exporter–product networks from CEPII BACI HS17 (2017–2024, release V202601). It studies quota-based Slack and pivotality, separates the intensive and extensive margins using a Shapley decomposition, and compares Slack with conventional concentration measures. It also examines sensitivity to quotas, minimum trade values, the last observation year, the use of physical quantities and fixed reference unit values, extreme exporters, and conditional weight randomization.
 
+## Interactive research atlas
+
+Explore the empirical results through interactive charts, geographic maps, selected exporter–product networks, and robustness comparisons.
+
+**[Download the interactive Slack Trade Atlas](https://raw.githubusercontent.com/BrianDanielBernhardt/baci-slack-temporal/main/slack_trade_atlas_editorial.html)**
+
+Save the HTML file and open it in a modern web browser. The atlas is self-contained and works offline. See Section 7 for regeneration instructions.
+
 ## Repository contents
 
 | Path | Description |
@@ -19,9 +27,11 @@ This repository constructs annual weighted exporter–product networks from CEPI
 | `verify_results.py` | Compares newly generated baseline result CSVs and tables against the reference outputs |
 | `slack_robustness/` | Three additional robustness scripts, shared implementation, tests, and an optional Jupyter runner |
 | `reference_outputs/robustness/` | Numerical results and supplementary PDF/PNG figures for the additional analyses |
+| `slack_trade_atlas_editorial.html` | Standalone interactive atlas of baseline and robustness results |
+| `build_slack_atlas_editorial.py` | Reusable Python generator for the interactive atlas |
 | `CITATION.cff` | Citation metadata for the replication code |
 
-The original data, annual caches and generated working files are intentionally excluded. The illustrative TikZ network and toy-example table in the manuscript are typeset in LaTeX and are not among the five empirical figures and tables generated here. The optional geographic map is not part of this replication package.
+The original data, annual caches and generated working files are intentionally excluded. The illustrative TikZ network and toy-example table in the manuscript are typeset in LaTeX and are not among the five empirical figures and tables generated here. The interactive atlas includes supplementary geographic and network visualizations based on the deposited numerical results.
 
 ## 1. Data
 
@@ -120,6 +130,39 @@ The extension reproduces the four baseline reweighting shares. Under quantity ma
 The conditional randomization benchmark preserves observed endpoint topologies, initial and entry weights, exiting links, and persistent product trade totals. It yields higher reweighting shares than the observed decomposition; for minimum Slack the randomized mean is 98.99%, versus 93.48% observed. The reference distribution is not a sampling confidence interval and does not establish predictive validity or causality. Unit values are proxies rather than exact prices.
 
 Each robustness directory contains a `baseline_validation.csv` file. Check that the four original manuscript shares match before interpreting the new outputs. The original `verify_results.py` validates the baseline notebook only; it is not an all-files validator for these additional analyses. Full signed contributions and supplementary figures are provided for transparency.
+
+## 7. Interactive visualization and research atlas
+
+The atlas complements the manuscript and replication package with interactive exploration of:
+
+- Annual Slack and pivotality trends, quota sensitivity, and sector comparisons.
+- Geographic exporter rankings, minimum-exporter persistence, and selected exporter–product connections.
+- Signed and absolute Shapley contributions and trade-value threshold sensitivity.
+- Quantity-matched and fixed-unit-value comparisons, extreme-exporter exclusions, bottom-three and bottom-five Slack, and leave-one-out checks.
+- Conditional weight-randomization distributions and reference intervals.
+- Concentration measures, exporter materiality, and searchable, downloadable result tables.
+
+### Open the atlas
+
+Download [slack_trade_atlas_editorial.html](slack_trade_atlas_editorial.html) and open it locally in a web browser. No installation, internet connection, or raw BACI files are required.
+
+### Regenerate the atlas
+
+From the repository root, run:
+
+```bash
+python build_slack_atlas_editorial.py --output slack_trade_atlas_editorial.html
+```
+
+By default, the generator reads the deposited reference outputs. To use newly generated baseline and robustness results instead, run:
+
+```bash
+python build_slack_atlas_editorial.py --fresh --output slack_trade_atlas_editorial.html
+```
+
+The generator uses the Python standard library and requires no additional packages. The fresh mode reads `outputs/paper_results/` and `outputs/robustness/`. Custom result directories can be supplied using `--results-dir` and `--robustness-dir`.
+
+The geographic and network views represent selected exporters and their main product connections available in the deposited results, not the complete underlying BACI networks. The atlas visualizes existing empirical outputs and does not introduce additional estimations. Randomization reference intervals are not sampling confidence intervals.
 
 ## Citation
 
