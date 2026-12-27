@@ -10,7 +10,7 @@ This repository constructs annual weighted exporter–product networks from CEPI
 
 Explore the empirical results through interactive charts, geographic maps, selected exporter–product networks, and robustness comparisons.
 
-**[Download the interactive Slack Trade Atlas](https://raw.githubusercontent.com/BrianDanielBernhardt/baci-slack-temporal/main/slack_trade_atlas_editorial.html)**
+**[Explore the interactive Slack Trade Atlas](https://briandanielbernhardt.github.io/baci-slack-temporal/slack_trade_atlas_editorial.html)**
 
 Save the HTML file and open it in a modern web browser. The atlas is self-contained and works offline. See Section 7 for regeneration instructions.
 
